@@ -17,11 +17,11 @@ const isActive = (href?: string) => !!href && path.startsWith(href);
           <li>
             {item.href ? (
               <a href={item.href} class:list={['nav-link', { 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>
-                <span class="nav-label"><span class="nav-roll" data-text={item.label}>{item.label}</span></span>
+                <span class="nav-label">{item.label}</span>
               </a>
             ) : (
               <a class="nav-link nav-link--idle">
-                <span class="nav-label"><span class="nav-roll" data-text={item.label}>{item.label}</span></span>
+                <span class="nav-label">{item.label}</span>
               </a>
             )}
           </li>
@@ -113,31 +113,17 @@ const isActive = (href?: string) => !!href && path.startsWith(href);
     border-radius: 999px;
     transition: background-color 0.35s var(--ease);
   }
-  /* Rullende etikett ved hover */
+  /* Hover: kun fargeskift, ordene står stille */
   .nav-label {
     display: inline-block;
-    overflow: hidden;
-    height: 1.25em;
     line-height: 1.25;
   }
-  .nav-roll {
-    position: relative;
-    display: block;
-    transition: transform 0.5s var(--ease);
+  .nav-link:not(.nav-link--idle) {
+    transition: color 0.3s var(--ease), background-color 0.35s var(--ease);
   }
-  .nav-roll::after {
-    content: attr(data-text);
-    position: absolute;
-    left: 0;
-    top: 100%;
-  }
-  .nav-link:not(.nav-link--idle):hover .nav-roll,
-  .nav-link:not(.nav-link--idle):focus-visible .nav-roll {
-    transform: translateY(-100%);
-  }
-  .nav-link:not(.nav-link--idle):hover,
-  .nav-link:not(.nav-link--idle):focus-visible {
-    background: var(--sky-soft);
+  .nav-link:not(.nav-link--idle):not(.is-active):hover,
+  .nav-link:not(.nav-link--idle):not(.is-active):focus-visible {
+    color: var(--link-hover);
   }
   .nav-link.is-active {
     background: var(--sky);
