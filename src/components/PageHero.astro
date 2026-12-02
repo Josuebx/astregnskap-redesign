@@ -1,0 +1,103 @@
+---
+interface Props {
+  crumb: string;
+  title: string[];
+  lead: string;
+  anchors?: { id: string; label: string }[];
+}
+const { crumb, title, lead, anchors = [] } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Brødsmuler">
+      <a href="/">Forside</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{crumb}</span>
+    </nav>
+    <h1 class="h1 page-title">
+      {title.map((line, i) => (
+        <span class="split-line"><span style={`--d:${i * 0.08}s`} set:html={line} /></span>
+      ))}
+    </h1>
+    <div class="page-hero-row">
+      <p class="lead" data-reveal style="--d:.2s">{lead}</p>
+      {anchors.length > 0 && (
+        <ul class="anchors" data-reveal style="--d:.3s" aria-label="På denne siden">
+          {anchors.map((a) => (
+            <li><a href={`#${a.id}`}>{a.label}</a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding: calc(var(--header-h) + clamp(36px, 6vw, 88px)) 0 clamp(48px, 6vw, 80px);
+  }
+  .crumbs {
+    display: flex;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+  .crumbs a {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1.5px;
+    transition: background-size 0.4s var(--ease);
+  }
+  .crumbs a:hover {
+    background-size: 100% 1.5px;
+  }
+  .crumbs [aria-current] {
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .page-title {
+    max-width: 16ch;
+  }
+  .page-hero-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px 80px;
+    align-items: end;
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+  .page-hero-row .lead {
+    max-width: 46ch;
+    color: var(--navy);
+  }
+  .anchors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .anchors a {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.35s var(--ease), border-color 0.35s, transform 0.35s var(--ease);
+  }
+  .anchors a:hover,
+  .anchors a:focus-visible {
+    background: var(--sky);
+    border-color: var(--sky);
+    transform: translateY(-2px);
+  }
+  @media (max-width: 900px) {
+    .page-hero-row {
+      grid-template-columns: 1fr;
+    }
+    .anchors {
+      justify-content: flex-start;
+    }
+  }
+</style>

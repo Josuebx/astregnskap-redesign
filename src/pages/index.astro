@@ -1,0 +1,691 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { services, values, clients, contact, facts, photo } from '../data/site';
+
+const hero = photo('hero');
+const career = photo('career');
+const rowA = clients.slice(0, 6);
+const rowB = clients.slice(6).concat(clients.slice(0, 1));
+---
+
+<Base
+  title="AST Regnskap | Regnskapsbyrå i Trondheim"
+  description="AST Regnskap er et moderne regnskapsbyrå i Trondheim. Vi jobber tett på kundene i et godt miljø med høy faglig kompetanse."
+  preload="/img/photos/hero-1800.webp"
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow hero-eyebrow">Regnskapsbyrå i Trondheim sentrum</p>
+      <h1 class="display hero-title">
+        <span class="split-line"><span>Der fag møter</span></span>
+        <span class="split-line"><span style="--d:.08s"><span class="mark">engasjement.</span></span></span>
+      </h1>
+
+      <div class="hero-row">
+        <div class="hero-copy" data-reveal style="--d:.25s">
+          <p class="lead">Hos oss jobber vi tett på kundene i et godt miljø med høy faglig kompetanse.</p>
+          <div class="hero-actions">
+            <a href="/tjenester/" class="btn">Våre tjenester <span class="arrow"><Icon name="arrow" /></span></a>
+            <a href="/om-oss/" class="btn btn--ghost">Les mer om oss <span class="arrow"><Icon name="arrow" /></span></a>
+          </div>
+        </div>
+        <dl class="hero-facts" data-reveal style="--d:.35s">
+          {facts.map((f) => (
+            <div class="hero-fact">
+              <dt>{f.label}</dt>
+              <dd><span data-count={f.value} data-from={f.value > 1000 ? 1960 : 0}>{f.value}</span>{f.suffix}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <figure class="frame hero-frame" data-reveal="clip">
+        <img
+          src={hero.src}
+          srcset={hero.srcset}
+          sizes="(max-width: 1400px) 100vw, 1360px"
+          alt="To medarbeidere i AST Regnskap går smilende gjennom kontorgangen"
+          width="1800"
+          height="1200"
+          fetchpriority="high"
+          data-parallax="7"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section bg-cream intro">
+    <div class="container intro-grid">
+      <span class="eyebrow" data-reveal>Mer enn regnskap</span>
+      <div>
+        <p class="intro-statement" data-words>
+          Vi er en aktiv rådgiver og samarbeidspartner som gir kundene innsikt, struktur og støtte i den økonomiske hverdagen.
+        </p>
+        <div class="intro-foot" data-reveal>
+          <p>
+            AST Regnskap er et moderne og fremtidsrettet regnskapsbyrå, og en del av Bitastad-konsernet. Våre rådgivere kombinerer tallforståelse med forretningsforståelse, og bygger langvarige relasjoner basert på tillit og kvalitet.
+          </p>
+          <a href="/om-oss/" class="link-arrow">Les mer om oss <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TJENESTER -->
+  <section class="section services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">Våre tjenester</span>
+          <h2 id="services-title" class="h2">Regnskap, rådgivning og systemforståelse.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">
+          Vi tilpasser leveransene etter dine behov og bygger samarbeidet på åpenhet, faglig tyngde og moderne løsninger.
+        </p>
+      </div>
+
+      <div class="svc-grid" data-services>
+        <ol class="svc-list">
+          {services.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.06}s`}>
+              <a href={`/tjenester/#${s.slug}`} class:list={['svc-row', { 'is-active': i === 0 }]} data-index={i}>
+                <span class="svc-num">0{i + 1}</span>
+                <span class="svc-text">
+                  <span class="svc-title">{s.title}</span>
+                  <span class="svc-intro">{s.intro}</span>
+                </span>
+                <img class="svc-thumb" src={`/img/photos/${s.image}-900.webp`} alt="" width="900" height="600" loading="lazy" />
+                <span class="svc-go"><Icon name="arrow" /></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div class="svc-media" aria-hidden="true">
+          <div class="frame svc-frame">
+            {services.map((s, i) => (
+              <img
+                src={`/img/photos/${s.image}-900.webp`}
+                srcset={`/img/photos/${s.image}-900.webp 900w, /img/photos/${s.image}-1800.webp 1800w`}
+                sizes="(max-width: 1100px) 50vw, 600px"
+                alt=""
+                width="900"
+                height="600"
+                loading="lazy"
+                class:list={{ 'is-active': i === 0 }}
+                data-media={i}
+              />
+            ))}
+          </div>
+          <p class="svc-caption" data-caption>{services[0].lead}</p>
+        </div>
+      </div>
+      <div class="svc-cta" data-reveal>
+        <a href="/tjenester/" class="btn">Se alle tjenester <span class="arrow"><Icon name="arrow" /></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KUNDER -->
+  <section class="section bg-cream clients" aria-labelledby="clients-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">Våre kunder</span>
+          <h2 id="clients-title" class="h2">Vi har sterke og kjente merkevarer hos oss!</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">
+          En kundeportefølje bestående av kjente merkevarer innen blant annet netthandel, kjededrift og restauranter.
+        </p>
+      </div>
+    </div>
+    <div class="marquee-wrap" data-reveal>
+      {[rowA, rowB].map((row, r) => (
+        <div class:list={['marquee', { 'marquee--rev': r === 1 }]}>
+          <ul class="marquee-track">
+            {[...row, ...row].map((c, i) => (
+              <li class="logo-card" aria-hidden={i >= row.length ? 'true' : undefined}>
+                <img src={`/img/clients/${c.logo}.png`} alt={i < row.length ? c.name : ''} loading="eager" decoding="async" />
+                <span class="logo-meta">
+                  <strong>{c.name}</strong>
+                  <span>{c.tagline}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- VERDIER -->
+  <section class="section bg-navy values" aria-labelledby="values-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">Våre verdier</span>
+          <h2 id="values-title" class="h2">Vi ELSK-er det vi gjør.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">
+          En verdiplattform som gjennomsyrer både hverdagen vår og måten vi møter kundene på.
+        </p>
+      </div>
+      <ul class="value-grid">
+        {values.map((v, i) => (
+          <li class="value-card" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="value-letter" aria-hidden="true">{v.letter}</span>
+            <h3 class="value-word">{v.word}</h3>
+            <p>{v.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="values-cta" data-reveal>
+        <a href="/om-oss/#verdier" class="btn btn--light">Bli kjent med oss <span class="arrow"><Icon name="arrow" /></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KARRIERE -->
+  <section class="section career" aria-labelledby="career-title">
+    <div class="container career-grid">
+      <figure class="frame career-frame" data-reveal="clip">
+        <img src={career.src} srcset={career.srcset} sizes="(max-width: 900px) 100vw, 50vw" alt="To kolleger jobber sammen ved en laptop" width="1800" height="1200" loading="lazy" data-parallax="6" />
+      </figure>
+      <div class="career-copy">
+        <span class="eyebrow" data-reveal>Karriere</span>
+        <h2 id="career-title" class="h1" data-reveal>En karriere i AST</h2>
+        <p class="lead" data-reveal style="--d:.08s">Er du vår nye stjerne innen økonomistyring? Eller ønsker du å lære mer om regnskap gjennom en praktisk tilnærming?</p>
+        <ul class="career-points" data-reveal style="--d:.14s">
+          <li><Icon name="check" />Uformelt og inkluderende arbeidsmiljø</li>
+          <li><Icon name="check" />Heldigitale prosesser og fleksible arbeidsformer</li>
+          <li><Icon name="check" />Lyse, moderne lokaler midt i Trondheim</li>
+        </ul>
+        <div data-reveal style="--d:.2s">
+          <a href={contact.career} class="btn btn--peach" target="_blank" rel="noopener">Besøk vår karriereside <span class="arrow"><Icon name="arrow-up-right" /></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>
+
+<script>
+  // Tjenesteliste: bytt bilde og tekst ved hover/fokus
+  const wrap = document.querySelector('[data-services]');
+  if (wrap) {
+    const rows = wrap.querySelectorAll<HTMLElement>('.svc-row');
+    const imgs = wrap.querySelectorAll<HTMLElement>('[data-media]');
+    const caption = wrap.querySelector<HTMLElement>('[data-caption]');
+    const leads = [
+      'Vi tilbyr komplette regnskapstjenester med fokus på kvalitet, effektivitet og oversikt.',
+      'Vår lønnsavdeling sikrer trygghet og struktur i hele lønnsprosessen.',
+      'Vi bistår med innsikt og analyse som gir grunnlag for bedre beslutninger.',
+      'Vi hjelper deg med å jobbe mer effektivt med riktige verktøy og gode prosesser.',
+      'Vi tilbyr fleksible løsninger, enten du ønsker full tjenesteleveranse eller kun enkelte elementer.',
+    ];
+    const activate = (i: number) => {
+      rows.forEach((r, k) => r.classList.toggle('is-active', k === i));
+      imgs.forEach((m, k) => m.classList.toggle('is-active', k === i));
+      if (caption) caption.textContent = leads[i];
+    };
+    rows.forEach((r) => {
+      const i = Number(r.dataset.index);
+      r.addEventListener('mouseenter', () => activate(i));
+      r.addEventListener('focus', () => activate(i));
+    });
+  }
+</script>
+
+<style>
+  /* HERO */
+  .hero {
+    padding: calc(var(--header-h) + clamp(40px, 7vw, 96px)) 0 clamp(64px, 8vw, 110px);
+  }
+  .hero-eyebrow {
+    margin-bottom: clamp(24px, 3vw, 36px);
+  }
+  .hero-title {
+    max-width: 14ch;
+  }
+  .hero-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px 80px;
+    align-items: end;
+    margin: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 72px);
+  }
+  .hero-copy .lead {
+    max-width: 30ch;
+    font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+    color: var(--navy);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    border-top: 1.5px solid var(--navy);
+  }
+  .hero-fact {
+    padding: 18px 16px 0 0;
+  }
+  .hero-fact + .hero-fact {
+    padding-left: 18px;
+    border-left: 1px solid var(--line);
+  }
+  .hero-fact dt {
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--ink-soft);
+    min-height: 2.7em;
+  }
+  .hero-fact dd {
+    margin: 10px 0 0;
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-weight: 650;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-frame {
+    aspect-ratio: 16 / 8.2;
+  }
+  .hero-frame img {
+    object-position: 50% 30%;
+    transition: none;
+  }
+
+  /* INTRO */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 3.4fr;
+    gap: 32px 48px;
+  }
+  .intro-grid > .eyebrow {
+    align-self: start;
+    padding-top: 0.9em;
+  }
+  .intro-statement {
+    font-size: clamp(1.9rem, 4.1vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+  }
+  .intro-foot {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px 48px;
+    align-items: end;
+    margin-top: clamp(40px, 5vw, 72px);
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .intro-foot p {
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+  .intro-foot .link-arrow {
+    justify-self: end;
+  }
+
+  /* TJENESTER */
+  .svc-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .svc-list {
+    border-top: 1px solid var(--line);
+  }
+  .svc-list li {
+    border-bottom: 1px solid var(--line);
+  }
+  .svc-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 8px 28px 0;
+    text-decoration: none;
+    transition: padding 0.6s var(--ease);
+  }
+  .svc-row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--navy);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease);
+  }
+  .svc-row.is-active::before,
+  .svc-row:focus-visible::before {
+    transform: scaleX(1);
+  }
+  .svc-row.is-active {
+    padding-left: 14px;
+  }
+  .svc-num {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .svc-title {
+    display: block;
+    font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+    font-weight: 620;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .svc-intro {
+    display: block;
+    margin-top: 6px;
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+  .svc-thumb {
+    display: none;
+  }
+  .svc-go {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    transition: background-color 0.45s var(--ease), border-color 0.45s, color 0.45s, transform 0.6s var(--ease);
+  }
+  .svc-go :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .svc-row.is-active .svc-go {
+    background: var(--sky);
+    border-color: var(--sky);
+    transform: rotate(-45deg);
+  }
+  .svc-media {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+  .svc-frame {
+    aspect-ratio: 4 / 4.6;
+  }
+  .svc-frame img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 0.7s var(--ease), transform 1.4s var(--ease);
+  }
+  .svc-frame img.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .svc-caption {
+    margin-top: 18px;
+    color: var(--ink-soft);
+    min-height: 3.2em;
+  }
+  .svc-cta {
+    margin-top: 48px;
+  }
+
+  /* KUNDER */
+  .marquee-wrap {
+    display: grid;
+    gap: 16px;
+  }
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+  .marquee--rev .marquee-track {
+    animation-direction: reverse;
+    animation-duration: 56s;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-50% - 8px));
+    }
+  }
+  .logo-card {
+    position: relative;
+    flex: none;
+    width: clamp(220px, 22vw, 300px);
+    height: clamp(150px, 14vw, 190px);
+    display: grid;
+    place-items: center;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow 0.5s var(--ease);
+  }
+  .logo-card img {
+    max-width: 58%;
+    max-height: 52%;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.6s var(--ease), opacity 0.4s;
+  }
+  .logo-meta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 14px 18px;
+    display: grid;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    background: var(--navy);
+    color: var(--white);
+    transform: translateY(101%);
+    transition: transform 0.55s var(--ease);
+  }
+  .logo-meta span {
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .logo-card:hover .logo-meta {
+    transform: none;
+  }
+  .logo-card:hover img {
+    transform: translateY(-22px) scale(0.92);
+  }
+
+  /* VERDIER */
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line-inv);
+  }
+  .value-card {
+    position: relative;
+    padding: 36px 28px 40px;
+    border-right: 1px solid var(--line-inv);
+    transition: background-color 0.5s var(--ease);
+  }
+  .value-card:first-child {
+    padding-left: 0;
+  }
+  .value-card:last-child {
+    border-right: 0;
+  }
+  .value-letter {
+    display: block;
+    font-size: clamp(5rem, 10vw, 9.5rem);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: var(--sky);
+    transition: transform 0.7s var(--ease);
+  }
+  .value-card:hover .value-letter {
+    transform: translateY(-10px);
+  }
+  .value-word {
+    margin: 36px 0 12px;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    font-weight: 620;
+  }
+  .value-card p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.98rem;
+  }
+  .values-cta {
+    margin-top: 56px;
+  }
+
+  /* KARRIERE */
+  .career-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+  .career-frame {
+    aspect-ratio: 4 / 4.4;
+  }
+  .career-frame img {
+    transition: none;
+  }
+  .career-copy .eyebrow {
+    margin-bottom: 22px;
+  }
+  .career-copy .lead {
+    margin-top: 28px;
+    max-width: 34ch;
+  }
+  .career-points {
+    display: grid;
+    gap: 12px;
+    margin: 32px 0 40px;
+  }
+  .career-points li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-weight: 500;
+  }
+  .career-points :global(svg) {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+    border-radius: 50%;
+    background: var(--sky);
+  }
+
+  @media (max-width: 1100px) {
+    .value-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .value-card:nth-child(2) {
+      border-right: 0;
+    }
+    .value-card:nth-child(3) {
+      padding-left: 0;
+    }
+    .value-card:nth-child(n + 3) {
+      border-top: 1px solid var(--line-inv);
+    }
+  }
+  @media (max-width: 900px) {
+    .hero-row,
+    .intro-grid,
+    .intro-foot,
+    .career-grid {
+      grid-template-columns: 1fr;
+    }
+    .intro-foot .link-arrow {
+      justify-self: start;
+    }
+    .svc-grid {
+      grid-template-columns: 1fr;
+    }
+    .svc-media {
+      display: none;
+    }
+    .svc-row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: 'thumb thumb' 'text go';
+      padding: 20px 0 24px;
+    }
+    .svc-row.is-active {
+      padding-left: 0;
+    }
+    .svc-num {
+      display: none;
+    }
+    .svc-thumb {
+      display: block;
+      grid-area: thumb;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+    .svc-text {
+      grid-area: text;
+    }
+    .svc-go {
+      grid-area: go;
+    }
+  }
+  @media (max-width: 600px) {
+    .hero-facts {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .hero-fact + .hero-fact {
+      padding-left: 12px;
+    }
+    .hero-fact dt {
+      font-size: 0.76rem;
+    }
+    .hero-frame {
+      aspect-ratio: 4 / 4.2;
+    }
+    .value-grid {
+      grid-template-columns: 1fr;
+    }
+    .value-card,
+    .value-card:nth-child(3) {
+      padding: 32px 0;
+      border-right: 0;
+    }
+    .value-card + .value-card {
+      border-top: 1px solid var(--line-inv);
+    }
+    .value-letter {
+      font-size: 5.5rem;
+    }
+    .value-word {
+      margin-top: 20px;
+    }
+  }
+</style>

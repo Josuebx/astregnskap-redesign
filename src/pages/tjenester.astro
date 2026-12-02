@@ -1,0 +1,458 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Icon from '../components/Icon.astro';
+import { services, contact, photo } from '../data/site';
+
+const collab = photo('services');
+const mail = (s: string) => `mailto:${contact.email}?subject=${encodeURIComponent('Forespørsel: ' + s)}`;
+const core = services.filter((s) => s.slug !== 'tjenestepakker');
+const pakker = services.find((s) => s.slug === 'tjenestepakker')!;
+---
+
+<Base
+  title="Våre tjenester | AST Regnskap"
+  description="Regnskap, lønn, rådgivning og digitalisering – levert med presisjon og personlighet. Se hvordan AST Regnskap kan hjelpe din virksomhet."
+>
+  <PageHero
+    crumb="Våre tjenester"
+    title={['Presisjon og', '<span class="mark">personlighet.</span>']}
+    lead="Regnskap, rådgivning og systemforståelse, levert med presisjon og personlighet. Hos AST Regnskap får du mer enn tall."
+  />
+
+  <!-- Undermeny -->
+  <nav class="subnav" aria-label="Tjenester på denne siden" data-subnav>
+    <div class="container">
+      <ul class="subnav-list">
+        {services.map((s, i) => (
+          <li>
+            <a href={`#${s.slug}`} data-spy={s.slug} class:list={{ 'is-active': i === 0 }}>
+              <span class="subnav-num">0{i + 1}</span>{s.title}
+            </a>
+          </li>
+        ))}
+        <li><a href="#samarbeid" data-spy="samarbeid"><span class="subnav-num">06</span>Samarbeid med oss</a></li>
+      </ul>
+      <span class="subnav-ink" data-ink aria-hidden="true"></span>
+    </div>
+  </nav>
+
+  <section class="section bg-cream statement-wrap">
+    <div class="container">
+      <p class="statement" data-words>
+        Vi tilbyr tjenester som gir deg innsikt, kontroll og merverdi – enten du er en del av et konsern, driver en liten bedrift eller står midt i vekst.
+      </p>
+    </div>
+  </section>
+
+  {core.map((s, i) => {
+    const p = photo(s.image);
+    return (
+      <section class:list={['section', 'svc', { 'svc--rev': i % 2 === 1 }]} id={s.slug} data-spy-target={s.slug} aria-labelledby={`${s.slug}-title`}>
+        <div class="container svc-layout">
+          <div class="svc-copy">
+            <span class="svc-index" data-reveal>0{i + 1}</span>
+            <h2 id={`${s.slug}-title`} class="h2" data-reveal>{s.title}</h2>
+            <p class="svc-sub" data-reveal style="--d:.06s">{s.intro}</p>
+            <p class="svc-lead" data-reveal style="--d:.1s">{s.lead}</p>
+            <ul class="checklist" data-reveal style="--d:.14s">
+              {s.items.map((it) => (
+                <li><span class="tick"><Icon name="check" /></span>{it}</li>
+              ))}
+            </ul>
+            <div data-reveal style="--d:.2s">
+              <a class="btn" href={mail(s.title)}>Ta kontakt <span class="arrow"><Icon name="arrow" /></span></a>
+            </div>
+          </div>
+          <figure class="frame svc-photo" data-reveal="clip">
+            <img src={p.src} srcset={p.srcset} sizes="(max-width: 900px) 100vw, 46vw" alt={s.alt} width="1800" height="1200" loading={i === 0 ? 'eager' : 'lazy'} data-parallax="5" />
+          </figure>
+        </div>
+      </section>
+    );
+  })}
+
+  <!-- TJENESTEPAKKER -->
+  <section class="section bg-cream" id={pakker.slug} data-spy-target={pakker.slug} aria-labelledby="pakker-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="svc-index">05</span>
+          <h2 id="pakker-title" class="h2">{pakker.title}</h2>
+          <p class="svc-sub">{pakker.intro}</p>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">{pakker.lead} Våre tjenestepakker tilpasses:</p>
+      </div>
+      <ul class="pack-grid">
+        {pakker.items.map((it, i) => (
+          <li class="pack" data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="pack-num">0{i + 1}</span>
+            <h3 class="pack-title">{it}</h3>
+            <a class="pack-link" href={mail(`Tjenestepakke – ${it}`)}>
+              Ta kontakt <Icon name="arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SAMARBEID -->
+  <section class="section bg-navy" id="samarbeid" data-spy-target="samarbeid" aria-labelledby="samarbeid-title">
+    <div class="container collab">
+      <div>
+        <span class="eyebrow" data-reveal>Samarbeid med oss</span>
+        <h2 id="samarbeid-title" class="h1 collab-title" data-reveal>Relasjon, ikke bare leveranse.</h2>
+        <p class="lead" data-reveal style="--d:.1s">
+          Hos AST Regnskap får du en rådgiver du kan snakke med og en tjenestepakke som utvikler seg i takt med deg.
+        </p>
+        <div class="collab-actions" data-reveal style="--d:.16s">
+          <a class="btn btn--light" href={mail('Samarbeid')}>Finn riktig løsning <span class="arrow"><Icon name="arrow" /></span></a>
+          <a class="btn btn--ghost" href="/om-oss/">Bli kjent med oss <span class="arrow"><Icon name="arrow" /></span></a>
+        </div>
+      </div>
+      <figure class="frame collab-photo" data-reveal="clip">
+        <img src={collab.src} srcset={collab.srcset} sizes="(max-width: 900px) 100vw, 44vw" alt="Rådgiver og kunde i samtale ved skrivebordet" width="1800" height="1200" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  <ContactBand eyebrow="Kontakt oss" title="Vil du vite mer?" />
+</Base>
+
+<script>
+  const subnav = document.querySelector<HTMLElement>('[data-subnav]');
+  if (subnav) {
+    const links = [...subnav.querySelectorAll<HTMLAnchorElement>('[data-spy]')];
+    const ink = subnav.querySelector<HTMLElement>('[data-ink]');
+    const list = subnav.querySelector<HTMLElement>('.subnav-list')!;
+    const moveInk = (a: HTMLElement) => {
+      if (!ink) return;
+      ink.style.width = `${a.offsetWidth}px`;
+      ink.style.transform = `translateX(${a.offsetLeft - list.scrollLeft}px)`;
+    };
+    const setActive = (id: string) => {
+      links.forEach((l) => {
+        const on = l.dataset.spy === id;
+        l.classList.toggle('is-active', on);
+        if (on) {
+          l.setAttribute('aria-current', 'true');
+          moveInk(l);
+          const left = l.offsetLeft - list.clientWidth / 2 + l.offsetWidth / 2;
+          list.scrollTo({ left, behavior: 'smooth' });
+        } else l.removeAttribute('aria-current');
+      });
+    };
+    const targets = [...document.querySelectorAll<HTMLElement>('[data-spy-target]')];
+    let current = '';
+    const spy = () => {
+      const line = window.innerHeight * 0.42;
+      let id = targets[0]?.dataset.spyTarget ?? '';
+      targets.forEach((t) => {
+        if (t.getBoundingClientRect().top <= line) id = t.dataset.spyTarget!;
+      });
+      if (id !== current) {
+        current = id;
+        setActive(id);
+      }
+    };
+    window.addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+    spy();
+    list.addEventListener('scroll', () => {
+      const a = links.find((l) => l.classList.contains('is-active'));
+      a && moveInk(a);
+    });
+    window.addEventListener('resize', () => {
+      const a = links.find((l) => l.classList.contains('is-active'));
+      a && moveInk(a);
+    });
+    // Sticky-tilstand
+    const sentinel = new IntersectionObserver(([e]) => subnav.classList.toggle('is-stuck', e.intersectionRatio < 1), {
+      threshold: [1],
+      rootMargin: '-1px 0px 0px 0px',
+    });
+    sentinel.observe(subnav);
+  }
+</script>
+
+<style>
+  .subnav {
+    position: sticky;
+    top: 0;
+    transition: top 0.6s var(--ease), box-shadow 0.4s var(--ease);
+    z-index: 50;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  :global(body:has(.site-header.is-scrolled:not(.is-hidden))) .subnav {
+    top: var(--header-h);
+  }
+  .subnav.is-stuck {
+    box-shadow: 0 10px 30px -20px rgba(6, 64, 97, 0.35);
+  }
+  .subnav .container {
+    position: relative;
+  }
+  .subnav-list {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 12px 0;
+  }
+  .subnav-list::-webkit-scrollbar {
+    display: none;
+  }
+  .subnav-list a {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.94rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .subnav-list a:hover {
+    background: var(--sky-soft);
+  }
+  .subnav-list a.is-active {
+    font-weight: 600;
+  }
+  .subnav-list a.is-active:hover {
+    background: transparent;
+  }
+  .subnav-num {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .subnav-ink {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    height: calc(100% - 24px);
+    width: 0;
+    border-radius: 999px;
+    background: var(--sky);
+    pointer-events: none;
+    transition: transform 0.55s var(--ease), width 0.55s var(--ease);
+  }
+  .subnav .container {
+    overflow: hidden;
+  }
+
+  .statement-wrap {
+    padding: clamp(72px, 9vw, 130px) 0;
+  }
+  .statement {
+    max-width: 24ch;
+    font-size: clamp(1.9rem, 4.2vw, 4.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.042em;
+    font-weight: 620;
+  }
+
+  .svc {
+    scroll-margin-top: 70px;
+  }
+  .svc + .svc {
+    border-top: 1px solid var(--line);
+  }
+  .svc-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 104px);
+    align-items: center;
+  }
+  .svc--rev .svc-photo {
+    order: -1;
+  }
+  .svc-index {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--peach);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+  .svc-sub {
+    margin-top: 16px;
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    font-weight: 550;
+    letter-spacing: -0.02em;
+  }
+  .svc-lead {
+    margin-top: 18px;
+    color: var(--ink-soft);
+    max-width: 46ch;
+  }
+  .checklist {
+    display: grid;
+    margin: 32px 0 40px;
+    border-top: 1px solid var(--line);
+  }
+  .checklist li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+    transition: padding 0.45s var(--ease), background-color 0.45s;
+  }
+  .checklist li:hover {
+    padding-left: 10px;
+  }
+  .tick {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--sky);
+    transition: transform 0.45s var(--ease);
+  }
+  .checklist li:hover .tick {
+    transform: scale(1.12);
+  }
+  .tick :global(svg) {
+    width: 14px;
+    height: 14px;
+  }
+  .svc-photo {
+    aspect-ratio: 4 / 4.6;
+  }
+  .svc-photo img {
+    transition: none;
+  }
+
+  [id='tjenestepakker'] {
+    scroll-margin-top: 70px;
+  }
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .pack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    min-height: 280px;
+    padding: 28px;
+    border-radius: var(--radius-l);
+    background: var(--white);
+    transition: background-color 0.5s var(--ease), color 0.5s var(--ease), transform 0.6s var(--ease);
+  }
+  .pack:hover,
+  .pack:focus-within {
+    background: var(--navy);
+    color: var(--white);
+    transform: translateY(-6px);
+  }
+  .pack-num {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    transition: color 0.5s;
+  }
+  .pack:hover .pack-num,
+  .pack:focus-within .pack-num {
+    color: var(--sky);
+  }
+  .pack-title {
+    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 620;
+  }
+  .pack-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .pack-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .pack-link :global(svg) {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.4s var(--ease);
+  }
+  .pack:hover .pack-link :global(svg) {
+    transform: translateX(5px);
+  }
+  .pack:hover .pack-link {
+    color: var(--sky);
+  }
+
+  #samarbeid {
+    scroll-margin-top: 70px;
+  }
+  .collab {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+  .collab-title {
+    margin: 22px 0 28px;
+  }
+  .collab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .collab-photo {
+    aspect-ratio: 4 / 4.2;
+  }
+
+  @media (max-width: 1100px) {
+    .pack-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 900px) {
+    .svc-layout,
+    .collab {
+      grid-template-columns: 1fr;
+    }
+    .svc--rev .svc-photo {
+      order: 0;
+    }
+    .svc-photo {
+      aspect-ratio: 4 / 3;
+      order: -1;
+    }
+  }
+  @media (max-width: 560px) {
+    .pack-grid {
+      grid-template-columns: 1fr;
+    }
+    .pack {
+      min-height: 0;
+    }
+  }
+</style>

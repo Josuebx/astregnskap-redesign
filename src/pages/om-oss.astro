@@ -1,0 +1,471 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Icon from '../components/Icon.astro';
+import { values, team, contact, photo } from '../data/site';
+
+const p1 = photo('about1');
+const p2 = photo('about2');
+const p3 = photo('about3');
+const p4 = photo('contact');
+const group = ['big-bite', 'jordbarpikene', 'sabrura', 'kompis'];
+---
+
+<Base
+  title="Om oss | AST Regnskap"
+  description="AST Regnskap er et moderne og fremtidsrettet regnskapsbyrå med røtter tilbake til 1997, med over 30 medarbeidere og ansvar for mer enn 300 selskaper."
+  preload="/img/photos/about1-1800.webp"
+>
+  <PageHero
+    crumb="Om oss"
+    title={['Mer enn tall', 'og <span class="mark">frister.</span>']}
+    lead="AST Regnskap er et moderne og fremtidsrettet regnskapsbyrå med røtter tilbake til 1997. Vi er i dag over 30 engasjerte medarbeidere med ansvar for regnskap og økonomi for mer enn 300 selskaper."
+    anchors={[
+      { id: 'hvem-er-vi', label: 'Hvem er vi' },
+      { id: 'verdier', label: 'Våre verdier' },
+      { id: 'utvikling', label: 'Et byrå i utvikling' },
+      { id: 'hverdagen', label: 'Vår hverdag' },
+      { id: 'beliggenhet', label: 'Beliggenhet' },
+    ]}
+  />
+
+  <div class="container">
+    <figure class="frame wide-frame" data-reveal="clip">
+      <img src={p1.src} srcset={p1.srcset} sizes="(max-width: 1400px) 100vw, 1360px" alt="Fire medarbeidere samlet rundt en laptop" width="1800" height="1200" fetchpriority="high" data-parallax="6" />
+    </figure>
+  </div>
+
+  <!-- BITASTAD -->
+  <section class="section">
+    <div class="container two-col">
+      <div data-reveal>
+        <span class="eyebrow">Der fag møter engasjement</span>
+        <h2 class="h2 mt">En del av Bitastad-konsernet.</h2>
+      </div>
+      <div class="prose" data-reveal style="--d:.1s">
+        <p>
+          Selskapet er en del av Bitastad-konsernet, hjemmet til kjente merkevarer som Jordbærpikene, Sabrura, Kompis og Big Bite, hvor vi fungerer som en sentral økonomifunksjon for disse konseptene. Samtidig er vi i vekst, med stadig flere øvrige kunder og nye bransjer i vår portefølje.
+        </p>
+        <p>
+          Vi leverer mer enn regnskap. Vi er en aktiv rådgiver og samarbeidspartner som gir kundene innsikt, struktur og støtte i den økonomiske hverdagen.
+        </p>
+        <ul class="brand-row" aria-label="Merkevarer i konsernet">
+          {group.map((g) => (
+            <li><img src={`/img/clients/${g}.png`} alt={g === 'big-bite' ? 'Big Bite' : g === 'jordbarpikene' ? 'Jordbærpikene' : g === 'sabrura' ? 'Sabrura' : 'Kompis'} loading="lazy" /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HVEM ER VI -->
+  <section class="section bg-cream" id="hvem-er-vi">
+    <div class="container split">
+      <figure class="frame split-frame frame--hover" data-reveal>
+        <img src={p3.src} srcset={p3.srcset} sizes="(max-width: 900px) 100vw, 50vw" alt="Medarbeidere ved skrivebordene i de åpne lokalene" width="1800" height="1200" loading="lazy" />
+      </figure>
+      <div class="split-copy">
+        <span class="eyebrow" data-reveal>Hvem er vi</span>
+        <h2 class="h2 mt" data-reveal>Profesjonelle rådgivere. Tilgjengelige mennesker.</h2>
+        <div class="prose" data-reveal style="--d:.1s">
+          <p>
+            AST Regnskap består av et dedikert og fagsterkt team med høy grad av samarbeid og ansvarsfølelse. Vi har et uformelt og inkluderende arbeidsmiljø, der det er lav terskel for å stille spørsmål og høy vilje til å hjelpe hverandre.
+          </p>
+          <p>
+            Vi har tatt et tydelig steg inn i fremtiden med heldigitale prosesser, skybaserte systemer og fleksible arbeidsformer. Dette gir oss mulighet til å jobbe effektivt og smart, både internt og sammen med kundene våre.
+          </p>
+          <p class="strong">Hos oss møter du både profesjonelle rådgivere og tilgjengelige mennesker, med blikk for både detaljer og helhet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERDIER -->
+  <section class="section bg-navy" id="verdier" aria-labelledby="verdier-title">
+    <div class="container values-layout">
+      <div class="values-sticky">
+        <span class="eyebrow" data-reveal>Våre verdier</span>
+        <h2 id="verdier-title" class="h1 mt" data-reveal>Vi <span class="sky">ELSK</span>-er det vi gjør.</h2>
+        <p class="lead" data-reveal style="--d:.1s">
+          I AST Regnskap har vi en sterk kultur som handler om mer enn bare tall og frister. Vi kaller det ELSK. En verdiplattform som gjennomsyrer både hverdagen vår og måten vi møter kundene på.
+        </p>
+      </div>
+      <ol class="value-list">
+        {values.map((v, i) => (
+          <li class="value-row" data-reveal style={`--d:${i * 0.05}s`}>
+            <span class="value-big" aria-hidden="true">{v.letter}</span>
+            <div>
+              <h3 class="h3"><span class="sr-only">{v.letter} – for </span>{v.word}</h3>
+              <p>{v.text}</p>
+            </div>
+          </li>
+        ))}
+        <li class="value-close" data-reveal>
+          <p><strong>ELSK er ikke bare ord.</strong> Det er noe vi lever etter og bygger bedriftskulturen vår rundt, hver dag.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- UTVIKLING -->
+  <section class="section" id="utvikling">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">Et byrå i utvikling</span>
+          <h2 class="h2 mt">I kontinuerlig vekst – med kulturen i behold.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">
+          Vi har tydelige ambisjoner om å utvide vår rådgivningsrolle, ta i bruk ny teknologi og styrke vår tilstedeværelse i nye markeder.
+        </p>
+      </div>
+      <figure class="frame group-frame" data-reveal="clip">
+        <img src={p2.src} srcset={p2.srcset} sizes="(max-width: 1400px) 100vw, 1360px" alt="Hele AST-teamet samlet utendørs på en gressplen" width="1800" height="1350" loading="lazy" data-parallax="5" />
+      </figure>
+      <div class="three-col">
+        <p data-reveal>Samtidig er vi bevisste på å ta vare på det som gjør oss unike: det gode arbeidsmiljøet, det tette samarbeidet og nærheten til kundene.</p>
+        <p data-reveal style="--d:.08s">Som en del av Bitastad-konsernet har vi et solid fundament og bred forretningsforståelse.</p>
+        <p data-reveal style="--d:.16s">Men vi er også tydelige på å bevare vår egen kultur og identitet som regnskapsbyrå.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section bg-cream team" aria-labelledby="team-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <span class="eyebrow">Våre ansatte</span>
+          <h2 id="team-title" class="h2 mt">Faglig sterke. Menneskelig nære.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.1s">
+          Vi er over 30 engasjerte medarbeidere som rådgivere, regnskapsførere, fagspesialister og støttespillere – som alle brenner for å hjelpe kundene våre med å lykkes.
+        </p>
+      </div>
+      <ul class="team-grid">
+        {team.map((t, i) => (
+          <li class="person" data-reveal style={`--d:${i * 0.07}s`}>
+            <div class="frame person-frame">
+              <img src={`/img/team/${t.img}.webp`} alt={t.name} width="560" height="700" loading="lazy" />
+            </div>
+            <p class="person-name">{t.name}</p>
+            <p class="person-role">{t.role}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- HVERDAGEN -->
+  <section class="section" id="hverdagen">
+    <div class="container everyday">
+      <span class="eyebrow" data-reveal>Vår hverdag – det lille ekstra</span>
+      <p class="quote" data-words>Vi er stolte av det vi får til sammen, og vi tror det merkes.</p>
+      <div class="two-col small-gap">
+        <p data-reveal>En god arbeidsdag hos oss handler om mer enn struktur og systemer. Det handler om mestringsfølelse, faglig utvikling, støtte fra kollegaer og god stemning.</p>
+        <p data-reveal style="--d:.08s">Vi verdsetter uformelle samtaler, sosiale innslag og tydelige mål. Vi motiveres av å skape verdi, både for kundene våre og for hverandre.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BELIGGENHET -->
+  <section class="section bg-cream" id="beliggenhet">
+    <div class="container split split--rev">
+      <figure class="frame split-frame frame--hover" data-reveal>
+        <img src={p4.src} srcset={p4.srcset} sizes="(max-width: 900px) 100vw, 50vw" alt="To kolleger i samtale ved vinduet i lokalene" width="1800" height="1200" loading="lazy" />
+      </figure>
+      <div class="split-copy">
+        <span class="eyebrow" data-reveal>Vår beliggenhet</span>
+        <h2 class="h2 mt" data-reveal>Midt i Trondheim sentrum.</h2>
+        <div class="prose" data-reveal style="--d:.1s">
+          <p>
+            AST Regnskap holder til i lyse, moderne lokaler i Olav Tryggvasons gate 40. Herfra har vi kort vei til både kunder, samarbeidspartnere og alt det bylivet har å by på.
+          </p>
+          <p>Lokalene våre er nyoppusset, åpne og tilrettelagt for både samarbeid og konsentrasjon.</p>
+        </div>
+        <ul class="chips" data-reveal style="--d:.15s">
+          <li>Møterom</li>
+          <li>Stillerom</li>
+          <li>Fleksible arbeidsplasser</li>
+        </ul>
+        <div class="address-card" data-reveal style="--d:.2s">
+          <Icon name="pin" />
+          <div>
+            <strong>{contact.company}</strong>
+            <span>{contact.street}, {contact.city}</span>
+          </div>
+        </div>
+        <p class="small" data-reveal>Vi er lett tilgjengelige, både fysisk og digitalt.</p>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand title="Bli kjent med oss." text="Har du spørsmål om våre tjenester, ønsker å bli kunde, eller vil vite mer om hvordan vi kan hjelpe din virksomhet? Ikke nøl med å ta kontakt." />
+</Base>
+
+<style>
+  .mt {
+    margin-top: 22px;
+  }
+  .sky {
+    color: var(--sky);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .wide-frame {
+    aspect-ratio: 16 / 8;
+  }
+  .wide-frame img,
+  .group-frame img {
+    transition: none;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 80px;
+    align-items: start;
+  }
+  .prose {
+    display: grid;
+    gap: 18px;
+    color: var(--ink-soft);
+    font-size: 1.06rem;
+  }
+  .prose .strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .brand-row li {
+    display: grid;
+    place-items: center;
+    width: 128px;
+    height: 84px;
+    border-radius: var(--radius-s);
+    background: var(--cream);
+    transition: transform 0.5s var(--ease), background-color 0.4s;
+  }
+  .brand-row li:hover {
+    transform: translateY(-4px);
+    background: var(--peach);
+  }
+  .brand-row img {
+    max-width: 64%;
+    max-height: 56%;
+    width: auto;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+  .split--rev .split-frame {
+    order: 2;
+  }
+  .split-frame {
+    aspect-ratio: 4 / 4.3;
+  }
+  .split-copy .prose {
+    margin-top: 28px;
+  }
+
+  .values-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px 96px;
+    align-items: start;
+  }
+  .values-sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+  .values-sticky .lead {
+    margin-top: 28px;
+  }
+  .value-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-inv);
+  }
+  .value-row {
+    display: grid;
+    grid-template-columns: clamp(90px, 10vw, 150px) 1fr;
+    gap: 24px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line-inv);
+  }
+  .value-big {
+    font-size: clamp(5rem, 9vw, 8.5rem);
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: var(--sky);
+    transition: transform 0.7s var(--ease);
+  }
+  .value-row:hover .value-big {
+    transform: translateX(8px);
+  }
+  .value-row p {
+    margin-top: 12px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .value-close {
+    padding: 36px 0 0;
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .value-close strong {
+    color: var(--sky);
+  }
+
+  .group-frame {
+    aspect-ratio: 16 / 8.5;
+  }
+  .group-frame img {
+    object-position: 50% 40%;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 48px;
+    margin-top: 48px;
+    color: var(--ink-soft);
+  }
+  .three-col p {
+    padding-top: 20px;
+    border-top: 1.5px solid var(--navy);
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .person-frame {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+  }
+  .person-frame img {
+    filter: grayscale(0.25);
+    transition: transform 1s var(--ease), filter 0.6s var(--ease);
+  }
+  .person:hover .person-frame img {
+    transform: scale(1.05);
+    filter: grayscale(0);
+  }
+  .person-name {
+    margin-top: 16px;
+    font-weight: 620;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+  .person-role {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .everyday .quote {
+    margin: 28px 0 56px;
+    max-width: 22ch;
+    font-size: clamp(2.2rem, 5.2vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    font-weight: 650;
+  }
+  .small-gap {
+    max-width: 980px;
+    margin-left: auto;
+    color: var(--ink-soft);
+    font-size: 1.06rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0;
+  }
+  .chips li {
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--white);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .address-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--white);
+  }
+  .address-card :global(svg) {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: var(--sky);
+  }
+  .address-card div {
+    display: grid;
+  }
+  .address-card span {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .small {
+    margin-top: 16px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 1000px) {
+    .team-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .values-layout {
+      grid-template-columns: 1fr;
+    }
+    .values-sticky {
+      position: static;
+    }
+  }
+  @media (max-width: 900px) {
+    .two-col,
+    .split,
+    .three-col {
+      grid-template-columns: 1fr;
+    }
+    .split--rev .split-frame {
+      order: 0;
+    }
+    .small-gap {
+      margin-left: 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .wide-frame,
+    .group-frame {
+      aspect-ratio: 4 / 3.4;
+    }
+    .team-grid {
+      gap: 14px;
+    }
+  }
+</style>

@@ -1,0 +1,7 @@
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  site: 'https://astregnskap-redesign.vercel.app',
+  trailingSlash: 'ignore',
+  build: { format: 'directory' },
+});

@@ -1,0 +1,159 @@
+
+
+
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no" />
+    <title>Fant ikke siden (404) | AST regnskap AS</title>
+    <link href="https://www.astregnskap.no/" rel="canonical" />
+    
+
+
+    
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Fant ikke siden (404)" />
+
+
+    
+    <script id="CookieConsent" src="https://policy.app.cookieinformation.com/uc.js" data-culture="NB" data-consent-sharing-iframe-placement="body"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+</script>
+
+    <script>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-MVFX8ZQB');
+    </script>
+
+    
+<link rel="apple-touch-icon" sizes="180x180" href="/ast/favicons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/ast/favicons/favicon.svg" />
+<link rel="icon" type="image/png" href="/ast/favicons/favicon-32x32.png" />
+<link rel="manifest" href="/ast/favicons/site.webmanifest">
+<link rel="icon" href="/ast/favicons/favicon.ico">
+<meta name="msapplication-TileColor" content="#f8f2ee">
+<meta name="msapplication-config" content="/ast/favicons/browserconfig.xml">
+<meta name="theme-color" content="#f8f2ee">
+
+
+    <link href="/dist/Shared.50110ebe.css" rel="stylesheet" />
+    <link href="/dist/ast.0b4c1ef9.css" rel="stylesheet" />
+
+    
+    
+
+    
+    <script>
+    !function () {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "/dist/ast-sprite.744c8692.svg");
+        xhr.onload = function () {
+            var svgContainer = document.createElement("div");
+            svgContainer.setAttribute("id", "svgContainer");
+            svgContainer.setAttribute("style", "display: none; height: 0; width: 0;");
+            svgContainer.innerHTML = xhr.responseText;
+            if (document.body && document.body.appendChild) {
+                document.body.appendChild(svgContainer);
+            } else {
+                var interval = window.setInterval(function () {
+                    if (document.body) {
+                        document.body.appendChild(svgContainer);
+                        window.clearInterval(interval);
+                    }
+                }, 50);
+            }
+        };
+        xhr.send();
+    }();
+</script>
+
+</head>
+
+<body>
+    
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MVFX8ZQB" height="0" width="0" style="display: none; visibility: hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+
+    <a href="#main" class="skip-to-content">G&#xE5; til hovedinnhold</a>
+    
+<header class="site-header-container site-header-container--simple">
+    <div class="site-header site-header--simple">
+        <div class="masthead">
+            <a href="/" class="masthead__link"><img src="/siteassets/ast-logo.svg" width="300" class="masthead__img" alt="AST regnskap AS" /></a>
+        </div>
+        <div data-client="true" data-component="HeaderSimpleMenu" data-instance="vue" data-props="{&quot;mainMenuItems&quot;:[{&quot;content&quot;:{&quot;name&quot;:&quot;Om oss&quot;,&quot;url&quot;:&quot;/om-oss/&quot;}},{&quot;content&quot;:{&quot;name&quot;:&quot;V&#xE5;re tjenester&quot;,&quot;url&quot;:&quot;/tjenester/&quot;}},{&quot;content&quot;:{&quot;name&quot;:&quot;V&#xE5;re kunder&quot;,&quot;url&quot;:&quot;/vare-kunder/&quot;}},{&quot;content&quot;:{&quot;name&quot;:&quot;Karriereside&quot;,&quot;url&quot;:&quot;https://astregnskap.teamtailor.com/&quot;}},{&quot;content&quot;:{&quot;name&quot;:&quot;Ansatte&quot;,&quot;url&quot;:&quot;/ansatte/&quot;}},{&quot;content&quot;:{&quot;name&quot;:&quot;Kontakt oss&quot;,&quot;url&quot;:&quot;/kontakt-oss/&quot;}}]}"></div>
+    </div>
+</header>
+
+
+    <main id="main">
+        
+<article class="error-page">
+    <h1>Fant ikke siden (404)</h1>
+    
+<p>Siden finnes ikke lenger.&nbsp;</p>
+</article>
+
+        <div data-client="true" data-component="RequestError" data-instance="vue" data-props="{&quot;errorTitle&quot;:&quot;Feil!&quot;,&quot;errorMessage&quot;:&quot;Noe gikk feil, vennligst pr&#xF8;v igjen senere.&quot;,&quot;buttonText&quot;:&quot;Ok&quot;}"></div>
+    </main>
+
+    
+<footer class="site-footer site-footer--simple">
+    <div class="site-footer__grid site-footer__grid--cms">
+        <div class="site-footer__logo"><img src="/siteassets/ast-logo-white.svg" class="site-footer__logo-img" alt="AST regnskap AS" /></div>
+        <div class="site-footer__center">
+            
+<p><strong>Bes&oslash;ksadresse:</strong></p>
+<p>AST Regnskap AS<br />Olav Tryggvasons Gate 40<br />7011 Trondheim</p>
+<p>&nbsp;</p>
+            
+<ul>
+        <li>
+            <a href="https://www.linkedin.com/company/ast-regnskap-as/">LinkedIn</a>
+        </li>
+        <li>
+            <a href="/personvern/">Personvern</a>
+        </li>
+        <li>
+            <a href="/bitastad-as/apenhetsloven/" title="&#xC5;penhetsloven">&#xC5;penhetsloven</a>
+        </li>
+</ul>
+
+
+    <p>
+        <a href="mailto:regnskap@astregnskap.no">regnskap@astregnskap.no</a>
+    </p>
+        </div>
+        <div class="site-footer__right">
+            
+<p><strong>Postadresse:</strong></p>
+<p>AST Regnskap AS<br />Olav Tryggvasons Gate 40<br />7011 Trondheim</p>
+            
+<ul>
+</ul>
+        </div>
+        <div class="site-footer__some">
+
+        </div>
+    </div>
+</footer>
+
+
+
+
+    <script async defer src="/dist/runtime.aa37a944.js"></script><script async defer src="/dist/822.ead30bef.js"></script><script async defer src="/dist/Shared.a6cbb43a.js"></script>
+    <script async defer src="/dist/ast.8796d68c.js"></script>
+</body>
+
+</html>
